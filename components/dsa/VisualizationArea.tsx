@@ -3,11 +3,12 @@
 import type { Step } from "@/lib/patterns";
 import { ArrayVisualizer } from "./visualizers/ArrayVisualizer";
 import { HashMapVisualizer } from "./visualizers/HashMapVisualizer";
+import { StackVisualizer } from "./visualizers/StackVisualizer";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface VisualizationAreaProps {
   step: Step;
-  patternType: "hashing" | "two-pointers";
+  patternType: "hashing" | "two-pointers" | "stack";
 }
 
 export function VisualizationArea({
@@ -37,6 +38,23 @@ export function VisualizationArea({
                   : undefined
               }
             />
+          )}
+
+          {/* Stack Visualization */}
+          {patternType === "stack" && step.state.stack && (
+            <>
+              <StackVisualizer
+                stacks={step.state.stack}
+                arrayElements={state.array}
+              />
+              {/* Hash Map Visualization for stack patterns (e.g., Valid Parentheses) */}
+              {state.hashMap && (
+                <HashMapVisualizer
+                  hashMap={state.hashMap}
+                  highlightKeys={highlights?.hashMap}
+                />
+              )}
+            </>
           )}
 
           {/* Hash Map Visualization */}

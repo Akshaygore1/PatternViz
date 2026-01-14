@@ -1,5 +1,13 @@
 // Pattern definitions for DSA visualizations
 
+export type StackState = "default" | "current" | "found" | "comparing" | "done";
+
+export interface StackElement {
+  value: number | string;
+  state: StackState;
+  index?: number; // For referencing array indices in array+stack problems
+}
+
 export interface Step {
   id: number;
   title: string;
@@ -10,13 +18,18 @@ export interface Step {
     array?: number[];
     hashMap?: string[];
     pointers?: { left?: number; right?: number };
+    stack?: number[]; // indices in stack to highlight
   };
   state: {
     array?: {
       value: number | string;
-      state: "default" | "current" | "found" | "comparing" | "done";
+      state: StackState;
     }[];
     hashMap?: Map<number | string, number | string>;
+    stack?: {
+      name: string;
+      elements: StackElement[];
+    }[];
     result?: unknown;
   };
 }
@@ -39,4 +52,4 @@ export interface Pattern {
   examples: Example[];
 }
 
-export type PatternId = "hashing" | "two-pointers";
+export type PatternId = "hashing" | "two-pointers" | "stack";

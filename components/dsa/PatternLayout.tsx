@@ -8,8 +8,9 @@ import { useVisualization } from "@/hooks/useVisualization";
 import type { Pattern, Example } from "@/lib/patterns";
 import { hashingPattern } from "@/lib/patterns/hashing";
 import { twoPointersPattern } from "@/lib/patterns/twoPointers";
+import { stackPattern } from "@/lib/patterns/stack";
 
-const patterns: Pattern[] = [hashingPattern, twoPointersPattern];
+const patterns: Pattern[] = [hashingPattern, twoPointersPattern, stackPattern];
 
 export function PatternLayout() {
   const [selectedPattern, setSelectedPattern] = useState<Pattern>(patterns[0]);
@@ -60,7 +61,7 @@ export function PatternLayout() {
         {/* Visualization */}
         <VisualizationArea
           step={currentStep}
-          patternType={selectedPattern.id as "hashing" | "two-pointers"}
+          patternType={selectedPattern.id as "hashing" | "two-pointers" | "stack"}
         />
       </main>
 
