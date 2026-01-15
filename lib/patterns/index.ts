@@ -17,14 +17,31 @@ export interface Step {
   highlights?: {
     array?: number[];
     hashMap?: string[];
-    pointers?: { left?: number; right?: number };
+    pointers?: { left?: number; right?: number; mid?: number };
+    window?: { left: number; right: number }; // [left, right] inclusive
     stack?: number[]; // indices in stack to highlight
+    matrix?: { row: number; col: number }[];
   };
   state: {
     array?: {
       value: number | string;
       state: StackState;
     }[];
+    arrays?: {
+      title?: string;
+      data: {
+        value: number | string;
+        state: StackState;
+      }[];
+      pointers?: { left?: number; right?: number; mid?: number };
+    }[];
+    matrix?: {
+      data: {
+        value: number | string;
+        state: StackState;
+      }[][];
+    };
+    windowSize?: number;
     hashMap?: Map<number | string, number | string>;
     stack?: {
       name: string;
@@ -52,4 +69,4 @@ export interface Pattern {
   examples: Example[];
 }
 
-export type PatternId = "hashing" | "two-pointers" | "stack";
+export type PatternId = "hashing" | "two-pointers" | "stack" | "sliding-window" | "binary-search";

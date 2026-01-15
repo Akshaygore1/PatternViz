@@ -9,8 +9,16 @@ import type { Pattern, Example } from "@/lib/patterns";
 import { hashingPattern } from "@/lib/patterns/hashing";
 import { twoPointersPattern } from "@/lib/patterns/twoPointers";
 import { stackPattern } from "@/lib/patterns/stack";
+import { slidingWindowPattern } from "@/lib/patterns/slidingWindow";
+import { binarySearchPattern } from "@/lib/patterns/binarySearch";
 
-const patterns: Pattern[] = [hashingPattern, twoPointersPattern, stackPattern];
+const patterns: Pattern[] = [
+  hashingPattern,
+  twoPointersPattern,
+  slidingWindowPattern,
+  stackPattern,
+  binarySearchPattern,
+];
 
 export function PatternLayout() {
   const [selectedPattern, setSelectedPattern] = useState<Pattern>(patterns[0]);
@@ -61,7 +69,13 @@ export function PatternLayout() {
         {/* Visualization */}
         <VisualizationArea
           step={currentStep}
-          patternType={selectedPattern.id as "hashing" | "two-pointers" | "stack"}
+          patternType={
+            selectedPattern.id as
+              | "hashing"
+              | "two-pointers"
+              | "stack"
+              | "sliding-window"
+          }
         />
       </main>
 

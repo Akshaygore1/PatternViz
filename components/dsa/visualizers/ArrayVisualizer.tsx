@@ -10,7 +10,7 @@ interface ArrayElement {
 
 interface ArrayVisualizerProps {
   elements: ArrayElement[];
-  pointers?: { left?: number; right?: number };
+  pointers?: { left?: number; right?: number; mid?: number };
 }
 
 const stateColors = {
@@ -36,6 +36,15 @@ export function ArrayVisualizer({ elements, pointers }: ArrayVisualizerProps) {
                   className="text-xs font-medium text-primary"
                 >
                   L↓
+                </motion.span>
+              )}
+              {pointers?.mid === index && (
+                <motion.span
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="text-xs font-medium text-chart-2"
+                >
+                  M↓
                 </motion.span>
               )}
               {pointers?.right === index && (
