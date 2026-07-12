@@ -950,16 +950,18 @@ export const hashingPattern: Pattern = {
       output: true,
       approach: "For every filled cell, record its digit in a row set, column set, and box set. Seeing the same digit twice in any one set would invalidate the board.",
       code: `function isValidSudoku(board) {
-  const rows = Array(9).fill(null).map(() => new Set());
-  const cols = Array(9).fill(null).map(() => new Set());
-  const boxes = Array(9).fill(null).map(() => new Set());
+  const size = board.length;
+  const boxSize = Math.sqrt(size);
+  const rows = Array.from({ length: size }, () => new Set());
+  const cols = Array.from({ length: size }, () => new Set());
+  const boxes = Array.from({ length: size }, () => new Set());
 
-  for (let r = 0; r < 9; r++) {
-    for (let c = 0; c < 9; c++) {
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
       const val = board[r][c];
       if (val === '.') continue;
 
-      const boxIdx = Math.floor(r/3) * 3 + Math.floor(c/3);
+      const boxIdx = Math.floor(r / boxSize) * boxSize + Math.floor(c / boxSize);
       if (rows[r].has(val) || cols[c].has(val) || boxes[boxIdx].has(val)) {
         return false;
       }

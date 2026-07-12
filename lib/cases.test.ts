@@ -26,6 +26,23 @@ describe("Detective Case catalog", () => {
     expect(example.steps.at(-1)?.state.result).toBe(10);
     expect(histogram.checkpoints.map((checkpoint) => checkpoint.correctOptionId)).toEqual(["pop6", "10"]);
   });
+
+  test("ships runnable solutions for the cases with non-standard inputs", () => {
+    const sudoku = getCaseExample(detectiveCases.find((caseFile) => caseFile.id === "valid-sudoku")!).example;
+    const isValidSudoku = new Function(`${sudoku.code}; return isValidSudoku;`)() as (board: string[][]) => boolean;
+    expect(isValidSudoku([["1", "2", "3", "4"], ["3", "4", "1", "2"], ["2", "1", "4", "3"], ["4", "3", "2", "1"]])).toBe(true);
+
+    const timeMap = getCaseExample(detectiveCases.find((caseFile) => caseFile.id === "time-kv-store")!).example;
+    const TimeMap = new Function(`${timeMap.code}; return TimeMap;`)() as new () => { set(key: string, value: string, timestamp: number): void; get(key: string, timestamp: number): string };
+    const store = new TimeMap();
+    store.set("foo", "bar", 1);
+    store.set("foo", "bar2", 4);
+    expect(store.get("foo", 3)).toBe("bar");
+
+    const median = getCaseExample(detectiveCases.find((caseFile) => caseFile.id === "median-two-arrays")!).example;
+    const findMedian = new Function(`${median.code}; return findMedian;`)() as (left: number[], right: number[]) => number;
+    expect(findMedian([1, 2], [3, 4])).toBe(2.5);
+  });
 });
 
 describe("Detective Case progress", () => {

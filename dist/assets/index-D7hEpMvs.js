@@ -156,16 +156,18 @@ Please change the parent <Route path="${M}"> to <Route path="${M==="/"?"*":`${M}
   }
   return result.slice(0, k);
 }`,steps:k6},{id:"valid-sudoku",title:"Valid Sudoku",description:"Constraint Validation: Use sets to check row/col/box rules",difficulty:"medium",input:{board:"4x4 Sudoku"},output:!0,approach:"For every filled cell, record its digit in a row set, column set, and box set. Seeing the same digit twice in any one set would invalidate the board.",code:`function isValidSudoku(board) {
-  const rows = Array(9).fill(null).map(() => new Set());
-  const cols = Array(9).fill(null).map(() => new Set());
-  const boxes = Array(9).fill(null).map(() => new Set());
+  const size = board.length;
+  const boxSize = Math.sqrt(size);
+  const rows = Array.from({ length: size }, () => new Set());
+  const cols = Array.from({ length: size }, () => new Set());
+  const boxes = Array.from({ length: size }, () => new Set());
 
-  for (let r = 0; r < 9; r++) {
-    for (let c = 0; c < 9; c++) {
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
       const val = board[r][c];
       if (val === '.') continue;
 
-      const boxIdx = Math.floor(r/3) * 3 + Math.floor(c/3);
+      const boxIdx = Math.floor(r / boxSize) * boxSize + Math.floor(c / boxSize);
       if (rows[r].has(val) || cols[c].has(val) || boxes[boxIdx].has(val)) {
         return false;
       }
@@ -536,6 +538,15 @@ function decode(str) {
   }
   return -1;
 }`,steps:J6},{id:"time-kv-store",title:"Time Based KV Store",description:"Map of lists + Binary Search on list",difficulty:"medium",input:{op:"get(foo, 3)"},output:"bar",approach:"Store each key’s timestamped values in sorted order. Binary-search for the rightmost timestamp that does not exceed the requested time.",code:`class TimeMap {
+  constructor() {
+    this.map = new Map();
+  }
+
+  set(key, value, timestamp) {
+    if (!this.map.has(key)) this.map.set(key, []);
+    this.map.get(key).push({ val: value, time: timestamp });
+  }
+
   get(key, timestamp) {
     const list = this.map.get(key) || [];
     let l = 0, r = list.length - 1;
@@ -572,7 +583,7 @@ function decode(str) {
     if (Aleft <= Bright && Bleft <= Aright) {
       // Correct partition
       if (total % 2) return Math.min(Aright, Bright);
-      return Math.max(Aleft, Bleft);
+      return (Math.max(Aleft, Bleft) + Math.min(Aright, Bright)) / 2;
     } else if (Aleft > Bright) {
       r = i - 1;
     } else {

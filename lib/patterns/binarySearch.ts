@@ -962,6 +962,15 @@ export const binarySearchPattern: Pattern = {
       output: "bar",
       approach: "Store each key’s timestamped values in sorted order. Binary-search for the rightmost timestamp that does not exceed the requested time.",
       code: `class TimeMap {
+  constructor() {
+    this.map = new Map();
+  }
+
+  set(key, value, timestamp) {
+    if (!this.map.has(key)) this.map.set(key, []);
+    this.map.get(key).push({ val: value, time: timestamp });
+  }
+
   get(key, timestamp) {
     const list = this.map.get(key) || [];
     let l = 0, r = list.length - 1;
@@ -1009,7 +1018,7 @@ export const binarySearchPattern: Pattern = {
     if (Aleft <= Bright && Bleft <= Aright) {
       // Correct partition
       if (total % 2) return Math.min(Aright, Bright);
-      return Math.max(Aleft, Bleft);
+      return (Math.max(Aleft, Bleft) + Math.min(Aright, Bright)) / 2;
     } else if (Aleft > Bright) {
       r = i - 1;
     } else {
