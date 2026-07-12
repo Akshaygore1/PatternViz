@@ -1,4 +1,3 @@
-"use client";
 
 import { createContext, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
 import { MotionConfig } from "framer-motion";

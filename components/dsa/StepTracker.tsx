@@ -1,4 +1,3 @@
-"use client";
 
 import type { Example, LearningMeta, Step } from "@/lib/patterns";
 import { Badge } from "@/components/ui/badge";

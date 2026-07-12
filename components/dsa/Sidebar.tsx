@@ -1,4 +1,3 @@
-"use client";
 
 import type { Pattern, Example } from "@/lib/patterns";
 import { cn } from "@/lib/utils";

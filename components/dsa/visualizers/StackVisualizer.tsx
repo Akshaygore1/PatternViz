@@ -1,4 +1,3 @@
-"use client";
 
 import type { StackElement } from "@/lib/patterns";
 import { motion, AnimatePresence } from "framer-motion";

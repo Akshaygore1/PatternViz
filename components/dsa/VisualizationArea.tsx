@@ -1,4 +1,3 @@
-"use client";
 
 import type { Step } from "@/lib/patterns";
 import { ArrayVisualizer } from "./visualizers/ArrayVisualizer";

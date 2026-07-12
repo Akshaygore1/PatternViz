@@ -1,6 +1,5 @@
-"use client";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import type { Case, CaseOption, Clue } from "@/lib/case-types";
 import { getCaseExample, detectiveCases, caseScore } from "@/lib/cases";
@@ -49,7 +48,6 @@ export function CasePlayer({ caseFile }: { caseFile: Case }) {
   useEffect(() => {
     const saved = readProgress().sessions[caseFile.id];
     // Browser storage is intentionally loaded after hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSession(saved ?? newSession());
     setReady(true);
   }, [caseFile.id]);
@@ -63,7 +61,6 @@ export function CasePlayer({ caseFile }: { caseFile: Case }) {
 
   useEffect(() => {
     // Transient choices belong to a single stage/checkpoint.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelection(undefined);
     setPin(undefined);
     setAttemptFeedback(undefined);
@@ -144,7 +141,7 @@ export function CasePlayer({ caseFile }: { caseFile: Case }) {
 
   return <div className="min-h-dvh bg-background">
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6"><Link href="/" className="case-stamp" aria-label="Back to case desk">DD</Link><div className="min-w-0"><p className="truncate text-sm font-semibold">{caseFile.title}</p><p className="text-xs text-muted-foreground">Case {caseFile.caseNumber}</p></div><div className="ml-auto"><ThemeToggle /></div></div>
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6"><Link to="/" className="case-stamp" aria-label="Back to case desk">DD</Link><div className="min-w-0"><p className="truncate text-sm font-semibold">{caseFile.title}</p><p className="text-xs text-muted-foreground">Case {caseFile.caseNumber}</p></div><div className="ml-auto"><ThemeToggle /></div></div>
       <nav aria-label="Case progress" className="border-t"><div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 sm:px-6"><p className="text-xs font-medium text-muted-foreground">Stage {stageIndex + 1} of {stages.length}<span className="hidden sm:inline"> · {stageLabels[stageIndex]}</span></p><ol className="hidden items-center sm:flex">{stageLabels.map((label, index) => <li key={label} aria-current={index === stageIndex ? "step" : undefined} className={cn("case-stage", index === stageIndex && "case-stage-active", index < stageIndex && "case-stage-done")}><span>{index < stageIndex ? "✓" : index + 1}</span><span className="sr-only">{label}</span></li>)}</ol><div className="ml-4 h-1.5 w-28 overflow-hidden rounded-full bg-muted sm:hidden"><div className="h-full bg-primary transition-[width]" style={{ width: `${((stageIndex + 1) / stages.length) * 100}%` }} /></div></div></nav>
     </header>
 
@@ -179,7 +176,7 @@ export function CasePlayer({ caseFile }: { caseFile: Case }) {
 
       {session.stage === "result" && <section className="mx-auto max-w-5xl"><div className="grid gap-8 border-b pb-8 md:grid-cols-[1fr_auto] md:items-end"><div><p className="case-kicker">Case {caseFile.caseNumber} complete</p><h1 className="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">Case reviewed.</h1><p className="mt-4 text-muted-foreground">See what clicked, then practise the skill that needs another pass.</p></div><div className="case-score"><strong>{total}</strong><span>/100</span></div></div>
         <div className="mt-8 grid gap-px border bg-border sm:grid-cols-2 lg:grid-cols-4">{(Object.entries(caseScore) as [keyof typeof caseScore, (typeof caseScore)[keyof typeof caseScore]][]).map(([key,score]) => <div className="bg-card p-5" key={key}><p className="text-xs text-muted-foreground">{score.label}</p><p className="mt-2 font-mono text-2xl font-semibold">{result[key]}<span className="text-sm text-muted-foreground">/{score.max}</span></p><div className="mt-3 h-1 bg-muted"><div className="h-full bg-primary" style={{width:`${result[key]/score.max*100}%`}}/></div></div>)}</div>
-        <div className="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]"><div className="rounded-lg border bg-card p-6"><p className="case-kicker">Recommended next move</p><h2 className="mt-3 text-xl font-semibold">{total >= 85 ? (nextCase ? `Attempt ${nextCase.title}` : "Replay a completed case") : weakest === "predictions" ? "Replay the investigation" : weakest === "recognition" ? "Retry pattern recognition" : `Retry the ${weakest.replace("debugging", "bug hunt")} stage`}</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">{session.usedClues.length ? `${session.usedClues.length} hint${session.usedClues.length === 1 ? " was" : "s were"} used. A clean retry can raise your best score.` : "You completed this case without using a hint."}</p><div className="mt-6 flex flex-wrap gap-2">{total < 85 && <Button onClick={retryWeakStage}>Retry weak stage</Button>}{nextCase && <Button variant="outline" render={<Link href={`/cases/${nextCase.id}`} />} nativeButton={false}>Next case</Button>}<Button variant="ghost" onClick={resetCase}>Restart case</Button><Button variant="ghost" render={<Link href="/" />} nativeButton={false}>Case desk</Button></div></div>
+        <div className="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]"><div className="rounded-lg border bg-card p-6"><p className="case-kicker">Recommended next move</p><h2 className="mt-3 text-xl font-semibold">{total >= 85 ? (nextCase ? `Attempt ${nextCase.title}` : "Replay a completed case") : weakest === "predictions" ? "Replay the investigation" : weakest === "recognition" ? "Retry pattern recognition" : `Retry the ${weakest.replace("debugging", "bug hunt")} stage`}</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">{session.usedClues.length ? `${session.usedClues.length} hint${session.usedClues.length === 1 ? " was" : "s were"} used. A clean retry can raise your best score.` : "You completed this case without using a hint."}</p><div className="mt-6 flex flex-wrap gap-2">{total < 85 && <Button onClick={retryWeakStage}>Retry weak stage</Button>}{nextCase && <Button variant="outline" render={<Link to={`/cases/${nextCase.id}`} />} nativeButton={false}>Next case</Button>}<Button variant="ghost" onClick={resetCase}>Restart case</Button><Button variant="ghost" render={<Link to="/" />} nativeButton={false}>Case desk</Button></div></div>
           <div className="overflow-hidden rounded-lg border bg-[#111820] text-slate-100"><div className="flex items-center justify-between border-b border-white/10 px-4 py-3"><span className="text-xs font-medium text-slate-300">Solution · JavaScript</span><span className="text-xs text-emerald-400">Verified</span></div><pre className="overflow-x-auto p-5 text-xs leading-6"><code>{example.code}</code></pre></div></div>
       </section>}
     </main>

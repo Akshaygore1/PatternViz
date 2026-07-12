@@ -1,6 +1,5 @@
-"use client";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Home01Icon } from "@hugeicons/core-free-icons";
@@ -56,7 +55,7 @@ export function PatternLayout() {
     <div className="flex min-h-dvh flex-col bg-background">
       <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-background/95 px-3 backdrop-blur sm:px-5">
         <Tooltip>
-          <TooltipTrigger render={<Button variant="ghost" size="icon" render={<Link href="/" />} nativeButton={false} aria-label="Back to PatternViz home" />}>
+          <TooltipTrigger render={<Button variant="ghost" size="icon" render={<Link to="/" />} nativeButton={false} aria-label="Back to PatternViz home" />}>
             <HugeiconsIcon icon={Home01Icon} strokeWidth={2} />
           </TooltipTrigger>
           <TooltipContent>Home</TooltipContent>

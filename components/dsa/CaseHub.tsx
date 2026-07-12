@@ -1,6 +1,5 @@
-"use client";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -14,7 +13,6 @@ export function CaseHub() {
 
   useEffect(() => {
     // Browser storage is intentionally loaded after hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgress(readProgress());
   }, []);
 
@@ -34,7 +32,7 @@ export function CaseHub() {
     <div className="min-h-dvh bg-background">
       <header className="border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-5xl items-center px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-3" aria-label="DSA Detective home">
+          <Link to="/" className="flex items-center gap-3" aria-label="DSA Detective home">
             <span className="case-stamp">DD</span>
             <span className="font-semibold tracking-tight">DSA Detective</span>
           </Link>
@@ -62,7 +60,7 @@ export function CaseHub() {
             <h2 className="mt-2 text-xl font-semibold">Case {nextCase.caseNumber}: {nextCase.title}</h2>
             <p className="mt-2 text-sm text-muted-foreground">{nextResult ? `Best score: ${nextResult.total}/100` : nextSession && nextSession.stage !== "evidence" ? "Your previous progress is saved locally." : nextCase.brief}</p>
           </div>
-          <Button className="mt-5 shrink-0 sm:mt-0" render={<Link href={`/cases/${nextCase.id}`} />} nativeButton={false}>
+          <Button className="mt-5 shrink-0 sm:mt-0" render={<Link to={`/cases/${nextCase.id}`} />} nativeButton={false}>
             {nextAction}<HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} data-icon="inline-end" />
           </Button>
         </section>
@@ -76,7 +74,7 @@ export function CaseHub() {
               const state = result ? `${result.total}/100` : session && session.stage !== "evidence" ? "In progress" : "Open";
               const action = result ? "Review" : session && session.stage !== "evidence" ? "Resume" : "Open";
               return (
-                <Link key={item.id} href={`/cases/${item.id}`} className="case-row group">
+                <Link key={item.id} to={`/cases/${item.id}`} className="case-row group">
                   <span className="case-row-number">{item.caseNumber}</span>
                   <div className="min-w-0"><p className="text-xs font-medium text-primary">{item.patternId.replace("-", " ")}</p><h3 className="mt-1 text-base font-semibold">{item.title}</h3><p className="mt-1 truncate text-sm text-muted-foreground">{item.brief}</p></div>
                   <span className={result ? "case-state case-state-complete" : "case-state"}>{state}</span>
