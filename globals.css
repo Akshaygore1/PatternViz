@@ -53,24 +53,24 @@
 :root {
   --font-geist-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-geist-mono: "Geist Mono", ui-monospace, monospace;
-  --background: oklch(0.99 0.002 65);
-  --foreground: oklch(0.18 0.015 45);
+  --background: oklch(0.975 0.012 265);
+  --foreground: oklch(0.19 0.03 265);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.61 0.205 42);
+  --primary: oklch(0.53 0.24 274);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.46 0.012 45);
+  --muted: oklch(0.94 0.018 265);
+  --muted-foreground: oklch(0.46 0.035 265);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.58 0.22 27);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.61 0.205 42);
+  --ring: oklch(0.53 0.24 274);
   --chart-1: oklch(0.69 0.16 151);
   --chart-2: oklch(0.705 0.213 47.604);
   --chart-3: oklch(0.646 0.222 41.116);
@@ -78,11 +78,11 @@
   --chart-5: oklch(0.47 0.157 37.304);
   --state-found: oklch(0.57 0.15 151);
   --state-compare: oklch(0.68 0.16 72);
-  --visualization: oklch(0.955 0.008 55);
+  --visualization: oklch(0.95 0.025 255);
   --radius: 0.625rem;
-  --sidebar: oklch(0.975 0.006 55);
+  --sidebar: oklch(0.96 0.018 265);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.646 0.222 41.116);
+  --sidebar-primary: oklch(0.53 0.24 274);
   --sidebar-primary-foreground: oklch(0.98 0.016 73.684);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
@@ -91,14 +91,14 @@
 }
 
 .dark {
-  --background: oklch(0.15 0.012 40);
-  --foreground: oklch(0.95 0.006 55);
-  --card: oklch(0.19 0.012 40);
+  --background: oklch(0.145 0.025 268);
+  --foreground: oklch(0.95 0.015 265);
+  --card: oklch(0.19 0.035 268);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.72 0.19 48);
-  --primary-foreground: oklch(0.16 0.01 40);
+  --primary: oklch(0.73 0.18 275);
+  --primary-foreground: oklch(0.15 0.03 268);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -108,7 +108,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.72 0.19 48);
+  --ring: oklch(0.73 0.18 275);
   --chart-1: oklch(0.837 0.128 66.29);
   --chart-2: oklch(0.705 0.213 47.604);
   --chart-3: oklch(0.646 0.222 41.116);
@@ -116,8 +116,8 @@
   --chart-5: oklch(0.47 0.157 37.304);
   --state-found: oklch(0.71 0.15 151);
   --state-compare: oklch(0.76 0.15 78);
-  --visualization: oklch(0.125 0.01 40);
-  --sidebar: oklch(0.18 0.012 40);
+  --visualization: oklch(0.13 0.04 266);
+  --sidebar: oklch(0.17 0.035 268);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.705 0.213 47.604);
   --sidebar-primary-foreground: oklch(0.98 0.016 73.684);
@@ -138,6 +138,25 @@
 }
 
 @layer components {
+  .league-shell { background-image: radial-gradient(circle at 80% 0%, color-mix(in oklch, var(--primary) 11%, transparent) 0, transparent 30rem); }
+  .league-logo { @apply flex size-9 items-center justify-center bg-primary text-xs font-black tracking-tight text-primary-foreground; clip-path: polygon(15% 0, 100% 0, 100% 72%, 72% 100%, 0 100%, 0 15%); }
+  .league-hero { box-shadow: 0 9px 0 color-mix(in oklch, var(--primary) 13%, transparent); }
+  .league-rings { @apply pointer-events-none absolute -right-16 -top-24 size-64 rounded-full border border-primary/15; box-shadow: 0 0 0 2rem color-mix(in oklch, var(--primary) 4%, transparent), 0 0 0 5rem color-mix(in oklch, var(--primary) 3%, transparent); }
+  .league-cta { box-shadow: 4px 4px 0 color-mix(in oklch, var(--foreground) 28%, transparent); }
+  .league-cta:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 color-mix(in oklch, var(--foreground) 28%, transparent); }
+  .division-crest { @apply flex size-12 items-center justify-center rounded-full border-4 border-background text-lg font-black text-white; background: var(--division); box-shadow: 0 0 0 1px color-mix(in oklch, var(--division) 70%, var(--foreground)); }
+  .daily-match { @apply border border-border bg-card p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/50; box-shadow: 0 3px 0 color-mix(in oklch, var(--primary) 9%, transparent); }
+  .daily-match-complete { @apply border-emerald-500/40; background: color-mix(in oklch, #22c55e 6%, var(--card)); }
+  .match-number { @apply text-[10px] font-bold uppercase tracking-[.14em] text-primary; }
+  .mastery-lane { @apply border border-border bg-card p-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40; }
+  .mastery-lane:hover { box-shadow: 0 5px 0 color-mix(in oklch, var(--primary) 14%, transparent); }
+  .mastery-mark { @apply flex size-9 items-center justify-center rounded-full bg-primary/10 text-base font-black text-primary; }
+  .mission-row { @apply grid grid-cols-[2.5rem_2rem_minmax(0,1fr)_auto] items-center gap-3 px-1 py-4 transition-colors hover:bg-primary/5 sm:grid-cols-[3rem_2.5rem_minmax(0,1fr)_auto_1.5rem] sm:px-3; }
+  .mission-number { @apply font-mono text-xs font-bold text-muted-foreground; }
+  .mission-pattern { @apply flex size-8 items-center justify-center rounded-full bg-muted text-xs font-black text-foreground; }
+  .mission-state { @apply rounded-full bg-muted px-2.5 py-1 text-[11px] font-bold text-muted-foreground; }
+  .mission-state-cleared { @apply bg-emerald-500/12 text-emerald-700 dark:text-emerald-400; }
+  .mission-state-active { @apply bg-primary/12 text-primary; }
   .case-stamp { @apply flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-[10px] font-bold text-primary-foreground; }
   .case-kicker { @apply text-xs font-medium tracking-wide text-muted-foreground; }
   .case-status { @apply inline-flex rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground; }

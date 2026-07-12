@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { CASE_STORAGE_KEY, newSession, readProgress, recordCaseResult, writeProgress } from "./case-storage";
+import { CASE_STORAGE_KEY, LEGACY_CASE_STORAGE_KEY, newSession, readProgress, recordCaseResult, writeProgress } from "./case-storage";
 import { detectiveCases, getCaseExample, validateCaseCatalog } from "./cases";
+import { buildDailyWorkout, getDivision, localDateKey } from "./league";
 
 describe("Detective Case catalog", () => {
   test("contains 33 uniquely identified cases in consecutive order", () => {
@@ -70,6 +71,7 @@ describe("Detective Case progress", () => {
       sessions: { "two-sum": twoSum, "valid-palindrome": palindrome },
       results: {},
       weakPatterns: [],
+      trainingDays: [],
     });
 
     const restored = readProgress();
@@ -86,6 +88,7 @@ describe("Detective Case progress", () => {
         "two-sum": { caseId: "two-sum", completedAt, recognition: 10, predictions: 20, debugging: 10, explanation: 10, clueCount: 2, total: 50 },
       },
       weakPatterns: ["hashing" as const],
+      trainingDays: [],
     };
 
     recordCaseResult(
@@ -103,5 +106,23 @@ describe("Detective Case progress", () => {
       ["two-sum", "contains-duplicate"],
     );
     expect(progress.weakPatterns).not.toContain("hashing");
+  });
+
+  test("migrates legacy detective progress into league storage", () => {
+    Object.defineProperty(globalThis, "window", { configurable: true, value: { localStorage: { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => values.set(key, value) } } });
+    values.set(LEGACY_CASE_STORAGE_KEY, JSON.stringify({ sessions: {}, results: {}, weakPatterns: [] }));
+    expect(readProgress().trainingDays).toEqual([]);
+    writeProgress(readProgress());
+    expect(values.has(CASE_STORAGE_KEY)).toBe(true);
+  });
+
+  test("builds a stable, unique three-challenge daily workout", () => {
+    const progress = { sessions: {}, results: {}, weakPatterns: ["hashing" as const], trainingDays: [] };
+    const date = localDateKey(new Date("2026-07-13T12:00:00"));
+    const first = buildDailyWorkout(progress, detectiveCases, date);
+    expect(first.challengeIds).toHaveLength(3);
+    expect(new Set(first.challengeIds).size).toBe(3);
+    expect(buildDailyWorkout(progress, detectiveCases, date).challengeIds).toEqual(first.challengeIds);
+    expect(getDivision(1200).current.name).toBe("Specialist");
   });
 });

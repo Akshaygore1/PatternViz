@@ -20,6 +20,7 @@ const patternCaseCatalogs: Case[] = [
 ];
 
 export const detectiveCases = patternCaseCatalogs.sort((left, right) => left.caseNumber.localeCompare(right.caseNumber));
+export const challenges = detectiveCases;
 
 export const casePatterns: Pattern[] = [hashingPattern, twoPointersPattern, slidingWindowPattern, stackPattern, binarySearchPattern];
 
