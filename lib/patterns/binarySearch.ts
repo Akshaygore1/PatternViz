@@ -834,6 +834,8 @@ export const binarySearchPattern: Pattern = {
       description: "Standard Implementation: Find target in sorted array",
       difficulty: "easy",
       input: { nums: [-1, 0, 3, 5, 9, 12, 44, 55, 60, 100], target: 44 },
+      output: 6,
+      approach: "Compare the middle value with the target and discard the half that cannot contain it. Sorted order guarantees that discarded half is irrelevant.",
       code: `function binarySearch(nums, target) {
   let left = 0, right = nums.length - 1;
   while (left <= right) {
@@ -852,6 +854,8 @@ export const binarySearchPattern: Pattern = {
       description: "Matrix flattened to 1D array logic",
       difficulty: "medium",
       input: { matrix: "3x4 grid", target: 3 },
+      output: true,
+      approach: "Treat the row-major sorted matrix as one sorted array. Convert each virtual middle index back into its row and column before comparing.",
       code: `function searchMatrix(matrix, target) {
   let m = matrix.length, n = matrix[0].length;
   let left = 0, right = m * n - 1;
@@ -876,6 +880,8 @@ export const binarySearchPattern: Pattern = {
       description: "BS on Answer: Find minimum eating speed",
       difficulty: "medium",
       input: { piles: [3, 6, 7, 11], h: 8 },
+      output: 4,
+      approach: "A faster eating speed never requires more hours, so feasibility is monotonic. Binary-search the smallest speed that finishes within h hours.",
       code: `function minEatingSpeed(piles, h) {
   let left = 1, right = Math.max(...piles);
   
@@ -897,6 +903,8 @@ export const binarySearchPattern: Pattern = {
       description: "Compare mid with right neighbor to find pivot",
       difficulty: "medium",
       input: { nums: [3, 4, 5, 1, 2] },
+      output: 1,
+      approach: "Compare the middle value with the right edge. If the middle is larger, the rotation point lies to its right; otherwise the minimum remains at or left of middle.",
       code: `function findMin(nums) {
   let left = 0, right = nums.length - 1;
   
@@ -918,6 +926,8 @@ export const binarySearchPattern: Pattern = {
       description: "Identify sorted half and check range",
       difficulty: "medium",
       input: { nums: [4, 5, 6, 7, 0, 1, 2], target: 0 },
+      output: 4,
+      approach: "One half around the midpoint is always sorted. Identify that half, check whether the target lies inside its range, and discard the other half.",
       code: `function search(nums, target) {
   let left = 0, right = nums.length - 1;
   while (left <= right) {
@@ -949,6 +959,8 @@ export const binarySearchPattern: Pattern = {
       description: "Map of lists + Binary Search on list",
       difficulty: "medium",
       input: { op: "get(foo, 3)" },
+      output: "bar",
+      approach: "Store each key’s timestamped values in sorted order. Binary-search for the rightmost timestamp that does not exceed the requested time.",
       code: `class TimeMap {
   get(key, timestamp) {
     const list = this.map.get(key) || [];
@@ -975,6 +987,8 @@ export const binarySearchPattern: Pattern = {
       description: "Partitioning two arrays to find median",
       difficulty: "hard",
       input: { nums1: [1, 3, 8, 9, 15], nums2: [7, 11, 18, 19, 21, 25] },
+      output: 11,
+      approach: "Binary-search a partition of the smaller array until every value on the left of both arrays is no greater than every value on the right.",
       code: `function findMedian(nums1, nums2) {
   let A = nums1, B = nums2;
   if (A.length > B.length) [A, B] = [B, A];

@@ -733,6 +733,8 @@ export const slidingWindowPattern: Pattern = {
       description: "One Pass: Find max difference between current and min price",
       difficulty: "easy",
       input: { prices: [7, 1, 5, 3, 6, 4] },
+      output: 5,
+      approach: "Scan once while remembering the cheapest earlier price. Each new price is a possible selling day, so compare its profit with the best profit so far.",
       code: `function maxProfit(prices) {
   let minPrice = Infinity;
   let maxProfit = 0;
@@ -754,6 +756,8 @@ export const slidingWindowPattern: Pattern = {
       description: "Dynamic Window: Expand right, shrink left on duplicate",
       difficulty: "medium",
       input: { s: "abcabcbb" },
+      output: 3,
+      approach: "Expand the window to include each character. If a duplicate makes it invalid, move the left edge until every character is unique again.",
       code: `function lengthOfLongestSubstring(s) {
   const set = new Set();
   let left = 0;
@@ -777,6 +781,8 @@ export const slidingWindowPattern: Pattern = {
       description: "Valid Window: len - maxFreq <= k",
       difficulty: "medium",
       input: { s: "AABABBA", k: 1 },
+      output: 4,
+      approach: "Keep character counts in the current window. It is valid whenever the non-majority characters are no more than k replacements, otherwise shrink it.",
       code: `function characterReplacement(s, k) {
   const count = new Map();
   let left = 0, maxFreq = 0, maxLen = 0;
@@ -801,6 +807,8 @@ export const slidingWindowPattern: Pattern = {
       description: "Fixed Window: Check if window matches char counts",
       difficulty: "medium",
       input: { s1: "abc", s2: "bancba" },
+      output: true,
+      approach: "A permutation must have the same character counts and length. Slide a fixed-size window across s2 and compare its counts with s1.",
       code: `function checkInclusion(s1, s2) {
   if (s1.length > s2.length) return false;
   // ... map setup omitted for brevity ...
@@ -820,6 +828,8 @@ export const slidingWindowPattern: Pattern = {
       description: "Dynamic: Expand until valid, then shrink",
       difficulty: "hard",
       input: { s: "ADOBECODEBANC", t: "ABC" },
+      output: "BANC",
+      approach: "Expand until the window covers every required character, then shrink from the left while it remains valid to keep the smallest candidate.",
       code: `function minWindow(s, t) {
   // Setup maps...
   let left = 0, minLen = Infinity, start = 0;
@@ -846,6 +856,8 @@ export const slidingWindowPattern: Pattern = {
       description: "Deque: Monotonic decreasing queue for max tracking",
       difficulty: "hard",
       input: { nums: [1,3,-1,-3,5,3,6,7], k: 3 },
+      output: [3, 3, 5, 5, 6, 7],
+      approach: "Maintain a decreasing deque of useful indices. Remove expired indices and smaller values, leaving the maximum for each window at the front.",
       code: `function maxSlidingWindow(nums, k) {
   const q = []; // stores indices
   const res = [];

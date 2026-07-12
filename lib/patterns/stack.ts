@@ -725,6 +725,8 @@ export const stackPattern: Pattern = {
       description: "Matching: Push opening, pop when matching closing found",
       difficulty: "easy",
       input: { s: "()[]{}" },
+      output: true,
+      approach: "Push every opening bracket. When a closing bracket appears, it must match the most recent unmatched opener at the top of the stack.",
       code: `function isValid(s) {
   const stack = [];
   const map = { ')': '(', '}': '{', ']': '[' };
@@ -747,6 +749,8 @@ export const stackPattern: Pattern = {
       description: "Dual Stack: Main stack + min stack tracking minimums",
       difficulty: "medium",
       input: { operations: ["push(3)", "push(2)", "push(1)", "pop()", "getMin()"] },
+      output: 2,
+      approach: "Keep a second stack of minimums. When the top value is removed, remove it from the minimum stack too if it was the current minimum.",
       code: `class MinStack {
   constructor() {
     this.stack = [];
@@ -779,6 +783,8 @@ export const stackPattern: Pattern = {
       description: "Postfix: Push operands, apply operators to top two",
       difficulty: "medium",
       input: { tokens: ["2", "1", "+", "3", "*"] },
+      output: 9,
+      approach: "Push operands until an operator appears, then pop the most recent two operands in order, calculate, and push the result back.",
       code: `function evalRPN(tokens) {
   const stack = [];
   const ops = { '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => Math.trunc(a / b) };
@@ -803,6 +809,8 @@ export const stackPattern: Pattern = {
       description: "Monotonic Stack: Decreasing stack for next greater element",
       difficulty: "medium",
       input: { temperatures: [73, 74, 75, 71, 69, 72, 76, 73] },
+      output: [1, 1, 4, 2, 1, 1, 0, 0],
+      approach: "Keep indices with unresolved temperatures in decreasing order. A warmer day resolves every smaller temperature at the stack top.",
       code: `function dailyTemperatures(temps) {
   const n = temps.length;
   const result = new Array(n).fill(0);
@@ -826,6 +834,8 @@ export const stackPattern: Pattern = {
       description: "Fleet Formation: Sort by position, count fleets with decreasing times",
       difficulty: "medium",
       input: { target: 10, positions: [6, 2, 8, 1, 7, 4], speeds: [3, 2, 4, 3, 2, 1] },
+      output: 5,
+      approach: "Process cars nearest the target first. A car that would arrive no later than the fleet ahead catches it; otherwise it starts a new fleet.",
       code: `function carFleet(target, positions, speeds) {
   const cars = positions.map((p, i) => ({
     pos: p,
@@ -852,6 +862,8 @@ export const stackPattern: Pattern = {
       description: "Monotonic Stack: Increasing stack with sentinel for boundaries",
       difficulty: "hard",
       input: { heights: [2, 1, 5, 6, 2, 3] },
+      output: 15,
+      approach: "Maintain an increasing stack of bar indices. When a shorter bar appears, it fixes the right boundary for taller bars, so calculate their areas then.",
       code: `function largestRectangle(heights) {
   const h = [...heights, 0];
   const stack = [];

@@ -801,6 +801,8 @@ export const hashingPattern: Pattern = {
       description: "Complement Lookup: Find two numbers that add up to target",
       difficulty: "easy",
       input: { nums: [2, 7, 11, 15], target: 9 },
+      output: [0, 1],
+      approach: "Scan once. For each number, ask whether its complement has already appeared; if it has, the stored index and current index form the answer.",
       code: `function twoSum(nums, target) {
   const map = new Map();
 
@@ -822,6 +824,8 @@ export const hashingPattern: Pattern = {
       description: "Existence Check: Detect if array has duplicates using set",
       difficulty: "easy",
       input: { nums: [1, 2, 3, 1] },
+      output: true,
+      approach: "Keep a set of values already seen. The first value already in that set proves that a duplicate exists.",
       code: `function containsDuplicate(nums) {
   const seen = new Set();
 
@@ -842,6 +846,8 @@ export const hashingPattern: Pattern = {
       description: "Frequency Counting: Find k most frequent elements",
       difficulty: "medium",
       input: { nums: [1, 1, 1, 2, 2, 3], k: 2 },
+      output: [1, 2],
+      approach: "Count each value first, then rank the distinct values by those counts and return the first k.",
       code: `function topKFrequent(nums, k) {
   const freq = new Map();
 
@@ -863,6 +869,8 @@ export const hashingPattern: Pattern = {
       description: "Key Normalization: Group words by sorted characters",
       difficulty: "medium",
       input: { strs: ["eat", "tea", "tan", "ate", "nat", "bat"] },
+      output: [["eat", "tea", "ate"], ["tan", "nat"], ["bat"]],
+      approach: "Sort each word to create a canonical key. Words with the same key contain the same letters and belong in the same group.",
       code: `function groupAnagrams(strs) {
   const map = new Map();
 
@@ -882,6 +890,8 @@ export const hashingPattern: Pattern = {
       description: "Prefix/Suffix: Pre-compute products for O(n) solution",
       difficulty: "medium",
       input: { nums: [1, 2, 3, 4] },
+      output: [24, 12, 8, 6],
+      approach: "Build the product to the left of each index, then multiply it by the product accumulated from the right—without dividing by the current value.",
       code: `function productExceptSelf(nums) {
   const n = nums.length;
   const result = new Array(n).fill(1);
@@ -908,6 +918,8 @@ export const hashingPattern: Pattern = {
       description: "Bucket Mapping: O(n) solution using frequency as index",
       difficulty: "medium",
       input: { nums: [1, 1, 1, 2, 2, 3], k: 2 },
+      output: [1, 2],
+      approach: "Count occurrences, place each value in the bucket matching its frequency, then read buckets from highest frequency downward until k values are collected.",
       code: `function topKFrequent(nums, k) {
   const freq = new Map();
   for (const n of nums) {
@@ -935,6 +947,8 @@ export const hashingPattern: Pattern = {
       description: "Constraint Validation: Use sets to check row/col/box rules",
       difficulty: "medium",
       input: { board: "4x4 Sudoku" },
+      output: true,
+      approach: "For every filled cell, record its digit in a row set, column set, and box set. Seeing the same digit twice in any one set would invalidate the board.",
       code: `function isValidSudoku(board) {
   const rows = Array(9).fill(null).map(() => new Set());
   const cols = Array(9).fill(null).map(() => new Set());
@@ -966,6 +980,8 @@ export const hashingPattern: Pattern = {
         "Custom Encoding: Use length prefix for variable-length data",
       difficulty: "medium",
       input: { strs: ["hello", "world"] },
+      output: ["hello", "world"],
+      approach: "Write each string as its length, a delimiter, and its content. The decoder reads the length first, so embedded punctuation cannot make the boundary ambiguous.",
       code: `function encode(strs) {
   return strs.map(s => s.length + '#' + s).join('');
 }
@@ -992,6 +1008,8 @@ function decode(str) {
         "Sequence Expansion: O(n) using set and smart start detection",
       difficulty: "medium",
       input: { nums: [100, 4, 200, 1, 3, 2] },
+      output: 4,
+      approach: "Put all numbers in a set, then grow sequences only from values whose predecessor is absent. This avoids recounting the same run from its middle.",
       code: `function longestConsecutive(nums) {
   const set = new Set(nums);
   let maxLen = 0;

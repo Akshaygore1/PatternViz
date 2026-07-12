@@ -25,7 +25,7 @@ export function VisualizationArea({
   const { state, highlights } = step;
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-8 p-8">
+    <div className="flex min-h-[24rem] flex-1 flex-col items-center justify-center overflow-hidden bg-visualization p-4 sm:p-8">
       <AnimatePresence mode="wait">
         <motion.div
           key={step.id}
@@ -33,7 +33,7 @@ export function VisualizationArea({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.2 }}
-          className="flex flex-col items-center gap-8"
+          className="flex w-full max-w-5xl flex-col items-center gap-8 overflow-x-auto py-8"
         >
           {/* Binary Search Visualization */}
           {patternType === "binary-search" && (
@@ -71,7 +71,7 @@ export function VisualizationArea({
           )}
 
           {/* Array Visualization */}
-          {state.array && patternType !== "sliding-window" && (
+          {state.array && patternType !== "sliding-window" && patternType !== "binary-search" && (
             <ArrayVisualizer
               elements={state.array}
               pointers={

@@ -14,7 +14,7 @@ export function HashMapVisualizer({
 }: HashMapVisualizerProps) {
   if (!hashMap || hashMap.size === 0) {
     return (
-      <div className="flex items-center justify-center rounded-md border border-dashed border-muted-foreground/30 p-6">
+      <div className="flex items-center justify-center rounded-md border border-dashed border-muted-foreground/60 bg-card p-6">
         <span className="text-sm text-muted-foreground">Hash Map is empty</span>
       </div>
     );
@@ -43,7 +43,7 @@ export function HashMapVisualizer({
                   "flex items-center gap-1 px-2 py-1 font-mono text-xs",
                   isHighlighted
                     ? "bg-chart-1 text-foreground"
-                    : "bg-muted text-foreground"
+                    : "border border-border bg-card text-foreground"
                 )}
               >
                 <span className="font-medium">{String(key)}</span>

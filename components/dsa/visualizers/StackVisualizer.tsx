@@ -51,7 +51,7 @@ export function StackVisualizer({
                         ? "bg-chart-4 border-chart-4 text-chart-4-foreground"
                         : element.state === "done"
                         ? "bg-chart-5 border-chart-5 text-chart-5-foreground"
-                        : "bg-muted border-muted-foreground/20"
+                        : "bg-card border-border"
                     }
                   `}
                 >
@@ -109,7 +109,7 @@ export function StackVisualizer({
                               ? "bg-chart-4 text-chart-4-foreground"
                               : element.state === "done"
                               ? "bg-chart-5 text-chart-5-foreground"
-                              : "bg-muted text-muted-foreground"
+                              : "border border-border bg-card text-foreground"
                           }
                         `}
                       >

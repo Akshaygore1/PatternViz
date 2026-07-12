@@ -51,22 +51,16 @@ export function CodeSnippet({
                       key={lineIndex}
                       {...getLineProps({ line })}
                       initial={false}
-                      animate={{
-                        backgroundColor: isHighlighted
-                          ? "rgba(99, 102, 241, 0.15)"
-                          : "transparent",
-                      }}
-                      transition={{ duration: 0.2 }}
                       className={cn(
-                        "flex",
-                        isHighlighted && "border-l-2 border-indigo-500"
+                        "flex transition-colors duration-200",
+                        isHighlighted && "bg-primary/10"
                       )}
                     >
                       {/* Line number */}
                       <span
                         className={cn(
                           "select-none w-7 text-right pr-2 py-0.5 text-[10px]",
-                          isHighlighted ? "text-indigo-400" : "text-zinc-600"
+                          isHighlighted ? "text-primary" : "text-zinc-600"
                         )}
                       >
                         {lineNum}

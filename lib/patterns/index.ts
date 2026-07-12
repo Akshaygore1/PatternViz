@@ -57,6 +57,13 @@ export interface Example {
   description: string;
   difficulty: "easy" | "medium" | "hard";
   input: unknown;
+  output: unknown;
+  approach: string;
+  complexity?: {
+    time: string;
+    space: string;
+  };
+  takeaway?: string;
   code?: string;
   steps: Step[];
 }
@@ -70,3 +77,11 @@ export interface Pattern {
 }
 
 export type PatternId = "hashing" | "two-pointers" | "stack" | "sliding-window" | "binary-search";
+
+export interface LearningMeta {
+  complexity: {
+    time: string;
+    space: string;
+  };
+  takeaway: string;
+}

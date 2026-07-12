@@ -12,7 +12,7 @@ interface MatrixVisualizerProps {
 }
 
 const stateColors = {
-  default: "bg-muted text-foreground",
+  default: "bg-card text-foreground",
   current: "bg-primary text-primary-foreground",
   found: "bg-chart-1 text-foreground",
   comparing: "bg-chart-4 text-primary-foreground",

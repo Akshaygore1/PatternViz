@@ -1,5 +1,5 @@
-import { PatternLayout } from "@/components/dsa/PatternLayout";
+import { redirect } from "next/navigation";
 
-export default function Page() {
-  return <PatternLayout />;
+export default function VisualizerPage() {
+  redirect("/");
 }

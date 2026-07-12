@@ -1,2 +1,5 @@
-import { CaseHub } from "@/components/dsa/CaseHub";
-export default function CasesPage() { return <CaseHub />; }
+import { redirect } from "next/navigation";
+
+export default function CasesPage() {
+  redirect("/");
+}

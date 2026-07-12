@@ -561,6 +561,8 @@ export const twoPointersPattern: Pattern = {
       description: "Opposite Ends: Compare characters from both ends moving inward",
       difficulty: "easy",
       input: { s: "racecar" },
+      output: true,
+      approach: "Compare matching positions from the outside inward. A mismatch disproves a palindrome; if the pointers cross without one, the string is valid.",
       code: `function isPalindrome(s) {
   // Remove non-alphanumeric and lowercase
   s = s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -584,6 +586,8 @@ export const twoPointersPattern: Pattern = {
       description: "Sorted Property: Sum too big -> decrease right, too small -> increase left",
       difficulty: "medium",
       input: { nums: [2, 7, 11, 15], target: 9 },
+      output: [0, 1],
+      approach: "Because the array is sorted, a sum that is too small can only improve by moving left forward, while a sum that is too large can only improve by moving right backward.",
       code: `function twoSum(nums, target) {
   let left = 0, right = nums.length - 1;
   
@@ -608,6 +612,8 @@ export const twoPointersPattern: Pattern = {
       description: "Fix + Two Pointers: Fix one element, reduce to Two Sum II",
       difficulty: "medium",
       input: { nums: [-1, 0, 1, 2, -1, -4], target: 0 },
+      output: [[-1, -1, 2], [-1, 0, 1]],
+      approach: "Sort the values, fix one number, and use opposing pointers to find the remaining pair. Skip repeated fixed values so each triplet is unique.",
       code: `function threeSum(nums) {
   nums.sort((a, b) => a - b);
   const result = [];
@@ -641,6 +647,8 @@ export const twoPointersPattern: Pattern = {
       description: "Greedy: Always move the shorter height pointer inward",
       difficulty: "medium",
       input: { height: [1, 8, 6, 2, 5, 4, 8, 3, 7] },
+      output: 49,
+      approach: "The shorter wall limits the area. Move only that pointer because moving the taller wall cannot raise the current limiting height.",
       code: `function maxArea(height) {
   let left = 0, right = height.length - 1;
   let maxArea = 0;
@@ -667,6 +675,8 @@ export const twoPointersPattern: Pattern = {
       description: "Running Max: Water level = min(maxLeft, maxRight) - height",
       difficulty: "hard",
       input: { height: [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1] },
+      output: 6,
+      approach: "Track the best wall seen from each side. Process the side with the lower boundary because that boundary fixes how much water can be counted safely.",
       code: `function trap(height) {
   let left = 0, right = height.length - 1;
   let leftMax = 0, rightMax = 0;

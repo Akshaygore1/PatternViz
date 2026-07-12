@@ -73,12 +73,6 @@ export function useVisualization({
     };
   }, [isPlaying, autoPlaySpeed, steps.length]);
 
-  // Reset when steps change
-  useEffect(() => {
-    setCurrentStepIndex(0);
-    setIsPlaying(false);
-  }, [steps]);
-
   return {
     currentStep,
     currentStepIndex,
