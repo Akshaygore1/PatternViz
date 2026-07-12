@@ -1,0 +1,90 @@
+import { afterEach, describe, expect, test } from "bun:test";
+import { CASE_STORAGE_KEY, newSession, readProgress, recordCaseResult, writeProgress } from "./case-storage";
+import { detectiveCases, getCaseExample, validateCaseCatalog } from "./cases";
+
+describe("Detective Case catalog", () => {
+  test("contains 33 uniquely identified cases in consecutive order", () => {
+    expect(detectiveCases).toHaveLength(33);
+    expect(new Set(detectiveCases.map((caseFile) => caseFile.id)).size).toBe(33);
+    expect(detectiveCases.map((caseFile) => caseFile.caseNumber)).toEqual(
+      Array.from({ length: 33 }, (_, index) => String(index + 1).padStart(3, "0")),
+    );
+  });
+
+  test("connects every learning interaction to valid content", () => {
+    expect(validateCaseCatalog(detectiveCases)).toEqual([]);
+  });
+
+  test("keeps tricky case evidence aligned with the verified trace", () => {
+    const rainWater = detectiveCases.find((caseFile) => caseFile.id === "trapping-rain-water")!;
+    expect(rainWater.checkpoints[0].correctOptionId).toBe("right");
+
+    const histogram = detectiveCases.find((caseFile) => caseFile.id === "largest-rectangle")!;
+    const { example } = getCaseExample(histogram);
+    expect(histogram.evidence.find((item) => item.label === "Output")?.value).toBe("10");
+    expect(example.output).toBe(10);
+    expect(example.steps.at(-1)?.state.result).toBe(10);
+    expect(histogram.checkpoints.map((checkpoint) => checkpoint.correctOptionId)).toEqual(["pop6", "10"]);
+  });
+});
+
+describe("Detective Case progress", () => {
+  const values = new Map<string, string>();
+
+  afterEach(() => {
+    values.clear();
+    Reflect.deleteProperty(globalThis, "window");
+  });
+
+  test("keeps sessions and results isolated by case id", () => {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {
+        localStorage: {
+          getItem: (key: string) => values.get(key) ?? null,
+          setItem: (key: string, value: string) => values.set(key, value),
+        },
+      },
+    });
+
+    const twoSum = { ...newSession(), stage: "investigation" as const, checkpointIndex: 1 };
+    const palindrome = { ...newSession(), stage: "suspect" as const };
+    writeProgress({
+      sessions: { "two-sum": twoSum, "valid-palindrome": palindrome },
+      results: {},
+      weakPatterns: [],
+    });
+
+    const restored = readProgress();
+    expect(restored.sessions["two-sum"]).toEqual(twoSum);
+    expect(restored.sessions["valid-palindrome"]).toEqual(palindrome);
+    expect(values.has(CASE_STORAGE_KEY)).toBe(true);
+  });
+
+  test("keeps a weak pattern until all completed cases in that pattern are strong", () => {
+    const completedAt = new Date(0).toISOString();
+    const progress = {
+      sessions: {},
+      results: {
+        "two-sum": { caseId: "two-sum", completedAt, recognition: 10, predictions: 20, debugging: 10, explanation: 10, clueCount: 2, total: 50 },
+      },
+      weakPatterns: ["hashing" as const],
+    };
+
+    recordCaseResult(
+      progress,
+      { caseId: "contains-duplicate", completedAt, recognition: 25, predictions: 35, debugging: 20, explanation: 20, clueCount: 0, total: 100 },
+      "hashing",
+      ["two-sum", "contains-duplicate"],
+    );
+    expect(progress.weakPatterns).toContain("hashing");
+
+    recordCaseResult(
+      progress,
+      { caseId: "two-sum", completedAt, recognition: 25, predictions: 35, debugging: 20, explanation: 20, clueCount: 0, total: 100 },
+      "hashing",
+      ["two-sum", "contains-duplicate"],
+    );
+    expect(progress.weakPatterns).not.toContain("hashing");
+  });
+});

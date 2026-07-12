@@ -570,13 +570,14 @@ const largestRectangleSteps: Step[] = [
   },
   {
     id: 2,
-    title: "Push index 1 (height=1)",
+    title: "Pop index 0, then push index 1",
     description:
-      "1 < stack.top (2). Push index 1 (height=1). Stack: [0 (2), 1 (1)]",
-    codeHighlightRange: { start: 6, end: 10 },
+      "1 < stack.top (2). Pop index 0: width=1, area=2. Then push index 1 (height=1). Stack: [1 (1)]",
+    codeHighlightRange: { start: 6, end: 15 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [1]),
-      stack: [{ name: "Stack", elements: stack([0, 1], [1]) }],
+      stack: [{ name: "Stack", elements: stack([1], [0]) }],
+      result: 2,
     },
   },
   {
@@ -587,7 +588,7 @@ const largestRectangleSteps: Step[] = [
     codeHighlightRange: { start: 6, end: 10 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [2]),
-      stack: [{ name: "Stack", elements: stack([0, 1, 2], [2]) }],
+      stack: [{ name: "Stack", elements: stack([1, 2], [1]) }],
     },
   },
   {
@@ -598,113 +599,113 @@ const largestRectangleSteps: Step[] = [
     codeHighlightRange: { start: 6, end: 10 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [3]),
-      stack: [{ name: "Stack", elements: stack([0, 1, 2, 3], [3]) }],
+      stack: [{ name: "Stack", elements: stack([1, 2, 3], [2]) }],
     },
   },
   {
     id: 5,
     title: "Pop index 3, height=6",
     description:
-      "2 < stack.top (6). Pop 3. height=6, width = current(4) - newTop(2) = 4-2 = 2. Area = 6 * 2 = 12. Max = 12",
+      "2 < stack.top (6). Pop 3. height=6, width = current(4) - newTop(2) - 1 = 1. Area = 6. Max = 6",
     codeHighlightRange: { start: 11, end: 15 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [3]),
-      stack: [{ name: "Stack", elements: stack([0, 1, 2], [2]) }],
-      result: 12,
+      stack: [{ name: "Stack", elements: stack([1, 2], [1]) }],
+      result: 6,
     },
   },
   {
     id: 6,
     title: "Pop index 2, height=5",
     description:
-      "2 < stack.top (5). Pop 2. height=5, width = current(4) - newTop(1) = 4-1 = 3. Area = 5 * 3 = 15. Max = 15",
+      "2 < stack.top (5). Pop 2. height=5, width = current(4) - newTop(1) - 1 = 2. Area = 10. Max = 10",
     codeHighlightRange: { start: 11, end: 15 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [2]),
-      stack: [{ name: "Stack", elements: stack([0, 1], [1]) }],
-      result: 15,
+      stack: [{ name: "Stack", elements: stack([1], [0]) }],
+      result: 10,
     },
   },
   {
     id: 7,
     title: "Push index 4 (height=2)",
     description:
-      "2 >= stack.top (1). Push index 4 (height=2). Stack: [0 (2), 1 (1), 4 (2)]",
+      "2 >= stack.top (1). Push index 4 (height=2). Stack: [1 (1), 4 (2)]",
     codeHighlightRange: { start: 6, end: 10 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [4]),
-      stack: [{ name: "Stack", elements: stack([0, 1, 4], [2]) }],
+      stack: [{ name: "Stack", elements: stack([1, 4], [1]) }],
     },
   },
   {
     id: 8,
     title: "Push index 5 (height=3)",
     description:
-      "3 > stack.top (2). Push index 5 (height=3). Stack: [0 (2), 1 (1), 4 (2), 5 (3)]",
+      "3 > stack.top (2). Push index 5 (height=3). Stack: [1 (1), 4 (2), 5 (3)]",
     codeHighlightRange: { start: 6, end: 10 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [5]),
-      stack: [{ name: "Stack", elements: stack([0, 1, 4, 5], [3]) }],
+      stack: [{ name: "Stack", elements: stack([1, 4, 5], [2]) }],
     },
   },
   {
     id: 9,
     title: "Pop index 5, height=3",
     description:
-      "0 < stack.top (3). Pop 5. height=3, width = current(6) - newTop(4) = 6-4 = 2. Area = 3 * 2 = 6. Max = 15",
+      "0 < stack.top (3). Pop 5. height=3, width = current(6) - newTop(4) - 1 = 1. Area = 3. Max = 10",
     codeHighlightRange: { start: 11, end: 15 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [5]),
-      stack: [{ name: "Stack", elements: stack([0, 1, 4], [2]) }],
-      result: 15,
+      stack: [{ name: "Stack", elements: stack([1, 4], [1]) }],
+      result: 10,
     },
   },
   {
     id: 10,
     title: "Pop index 4, height=2",
     description:
-      "0 < stack.top (2). Pop 4. height=2, width = current(6) - newTop(1) = 6-1 = 5. Area = 2 * 5 = 10. Max = 15",
+      "0 < stack.top (2). Pop 4. height=2, width = current(6) - newTop(1) - 1 = 4. Area = 8. Max = 10",
     codeHighlightRange: { start: 11, end: 15 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [4]),
-      stack: [{ name: "Stack", elements: stack([0, 1], [1]) }],
-      result: 15,
+      stack: [{ name: "Stack", elements: stack([1], [0]) }],
+      result: 10,
     },
   },
   {
     id: 11,
     title: "Pop index 1, height=1",
     description:
-      "0 < stack.top (1). Pop 1. height=1, width = current(6) - newTop(0) = 6-0 = 6. Area = 1 * 6 = 6. Max = 15",
+      "0 < stack.top (1). Pop 1. The stack is empty, so width = current index 6. Area = 6. Max = 10",
     codeHighlightRange: { start: 11, end: 15 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [1]),
-      stack: [{ name: "Stack", elements: stack([0], [0]) }],
-      result: 15,
+      stack: [{ name: "Stack", elements: stack([], []) }],
+      result: 10,
     },
   },
   {
     id: 12,
-    title: "Pop index 0, height=2",
+    title: "Push sentinel index 6",
     description:
-      "0 < stack.top (2). Pop 0. height=2, width = current(6) - 0 = 6. Area = 2 * 6 = 12. Max = 15",
-    codeHighlightRange: { start: 11, end: 15 },
+      "All taller bars have been resolved. Push the sentinel index to finish the scan. Max remains 10.",
+    codeHighlightRange: { start: 16, end: 16 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [0]),
-      stack: [{ name: "Stack", elements: stack([], []) }],
-      result: 15,
+      stack: [{ name: "Stack", elements: stack([6], [0]) }],
+      result: 10,
     },
   },
   {
     id: 13,
     title: "Complete - Largest rectangle",
     description:
-      "Sentinel 0 triggered all pops. Max rectangle area = 15. This comes from height=5 (indices 2-4, width=3) or height=6 (indices 2-3, width=2).",
+      "Sentinel 0 triggered all remaining pops. Max rectangle area = 10 from height 5 across indices 2 and 3 (width 2).",
     codeHighlightRange: { start: 17, end: 17 },
     state: {
       array: arr([2, 1, 5, 6, 2, 3, 0], [], [2, 3]),
       stack: [{ name: "Stack", elements: stack([], []) }],
-      result: 15,
+      result: 10,
     },
   },
 ];
@@ -862,7 +863,7 @@ export const stackPattern: Pattern = {
       description: "Monotonic Stack: Increasing stack with sentinel for boundaries",
       difficulty: "hard",
       input: { heights: [2, 1, 5, 6, 2, 3] },
-      output: 15,
+      output: 10,
       approach: "Maintain an increasing stack of bar indices. When a shorter bar appears, it fixes the right boundary for taller bars, so calculate their areas then.",
       code: `function largestRectangle(heights) {
   const h = [...heights, 0];

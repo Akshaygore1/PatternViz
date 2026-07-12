@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import type { Case, CaseOption, Clue } from "@/lib/case-types";
 import { getCaseExample, detectiveCases, caseScore } from "@/lib/cases";
-import { newSession, readProgress, writeProgress, type CaseSession } from "@/lib/case-storage";
+import { newSession, readProgress, recordCaseResult, writeProgress, type CaseSession } from "@/lib/case-storage";
 import { VisualizationArea } from "./VisualizationArea";
 import { ThemeToggle } from "./ThemeToggle";
 import { Button } from "@/components/ui/button";
@@ -112,12 +112,8 @@ export function CasePlayer({ caseFile }: { caseFile: Case }) {
     const progress = readProgress();
     const total = next.recognition + next.predictions + next.debugging + explanation;
     const result = { caseId: caseFile.id, completedAt: new Date().toISOString(), recognition: next.recognition, predictions: next.predictions, debugging: next.debugging, explanation, clueCount: next.usedClues.length, total };
-    const best = progress.results[caseFile.id];
-    const bestResult = !best || result.total >= best.total ? result : best;
-    progress.results[caseFile.id] = bestResult;
-    progress.weakPatterns = bestResult.total < 80
-      ? [...new Set([...progress.weakPatterns, caseFile.patternId])]
-      : progress.weakPatterns.filter((patternId) => patternId !== caseFile.patternId);
+    const patternCaseIds = detectiveCases.filter((item) => item.patternId === caseFile.patternId).map((item) => item.id);
+    recordCaseResult(progress, result, caseFile.patternId, patternCaseIds);
     progress.sessions[caseFile.id] = next;
     writeProgress(progress);
   };

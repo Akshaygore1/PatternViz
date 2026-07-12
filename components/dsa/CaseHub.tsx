@@ -49,7 +49,7 @@ export function CaseHub() {
             <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">Read the evidence, choose the approach, predict each move, and explain why it works before the solution is revealed.</p>
           </div>
           <div className="case-progress-summary">
-            <strong>{complete}<span>/5</span></strong>
+            <strong>{complete}<span>/{detectiveCases.length}</span></strong>
             <p>Cases completed</p>
           </div>
         </section>
@@ -66,7 +66,7 @@ export function CaseHub() {
         </section>
 
         <section className="mt-12">
-          <div className="flex items-baseline justify-between gap-4"><h2 className="text-xl font-semibold">Case desk</h2><p className="text-sm text-muted-foreground">Five foundational patterns</p></div>
+          <div className="flex items-baseline justify-between gap-4"><h2 className="text-xl font-semibold">Case desk</h2><p className="text-sm text-muted-foreground">33 cases across five foundational patterns</p></div>
           <div className="mt-4 divide-y border-y">
             {detectiveCases.map((item) => {
               const result = progress.results[item.id];

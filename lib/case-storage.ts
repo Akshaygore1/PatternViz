@@ -38,3 +38,19 @@ export function readProgress(): DetectiveProgress {
 export function writeProgress(progress: DetectiveProgress) {
   window.localStorage.setItem(CASE_STORAGE_KEY, JSON.stringify(progress));
 }
+
+export function recordCaseResult(progress: DetectiveProgress, result: CaseResult, patternId: PatternId, patternCaseIds: string[]) {
+  const previousBest = progress.results[result.caseId];
+  const bestResult = !previousBest || result.total >= previousBest.total ? result : previousBest;
+  progress.results[result.caseId] = bestResult;
+
+  const patternIsWeak = patternCaseIds.some((caseId) => {
+    const completedCase = progress.results[caseId];
+    return completedCase && completedCase.total < 80;
+  });
+  progress.weakPatterns = patternIsWeak
+    ? [...new Set([...progress.weakPatterns, patternId])]
+    : progress.weakPatterns.filter((weakPattern) => weakPattern !== patternId);
+
+  return bestResult;
+}
