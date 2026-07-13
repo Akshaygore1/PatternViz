@@ -75,8 +75,8 @@ export const stackCases: Case[] = [
   // ==================== 026: Car Fleet ====================
   {
     id: "car-fleet", caseNumber: "026", patternId: "stack", exampleId: "car-fleet", title: "The Convoy Problem",
-    brief: "Cars at positions [6,2,8,1,7,4] with speeds [3,2,4,3,2,1] drive toward target=10. How many fleets arrive?", objective: "Sort by position, process nearest first — a car that would arrive sooner catches the fleet ahead.",
-    evidence: [{ label: "Target", value: "10" }, { label: "Positions", value: "[6, 2, 8, 1, 7, 4]" }, { label: "Speeds", value: "[3, 2, 4, 3, 2, 1]" }, { label: "Output", value: "5" }], observations: ["Cars closer to the target are processed first.", "If a car behind would arrive no later than the fleet ahead, it merges into that fleet."],
+    brief: "Cars at positions [6,2,8,1,7,4] with speeds [3,2,4,1,2,3] drive toward target=10. How many fleets arrive?", objective: "Sort by position, process nearest first — a car that would arrive sooner catches the fleet ahead.",
+    evidence: [{ label: "Target", value: "10" }, { label: "Positions", value: "[6, 2, 8, 1, 7, 4]" }, { label: "Speeds", value: "[3, 2, 4, 1, 2, 3]" }, { label: "Output", value: "5" }], observations: ["Cars closer to the target are processed first.", "If a car behind would arrive no later than the fleet ahead, it merges into that fleet."],
     suspects: [
       option("stack", "Stack · sort + fleet counting", "Exactly. Sort by position descending. Each car either starts a new fleet (if its arrival time > last fleet's) or merges.", "Processing nearest-first means each car's fate depends only on the fleet directly ahead."),
       option("dp", "Dynamic programming on arrival times", "DP is unnecessary — sequential processing of sorted cars is enough.", undefined, "The nearest-first processing eliminates the need to look behind."),

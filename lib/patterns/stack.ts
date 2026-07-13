@@ -453,7 +453,7 @@ const carFleetSteps: Step[] = [
     id: 0,
     title: "Calculate arrival times",
     description:
-      "Goal: target=10, positions=[6,2,8,1,7,4], speeds=[3,2,4,3,2,1]. First, calculate arrival time = (target - pos) / speed for each car. Sort by position descending.",
+      "Goal: target=10, positions=[6,2,8,1,7,4], speeds=[3,2,4,1,2,3]. First, calculate arrival time = (target - pos) / speed for each car. Sort by position descending.",
     codeHighlightRange: { start: 1, end: 4 },
     state: {
       array: arr([8, 7, 6, 4, 2, 1]),
@@ -834,7 +834,7 @@ export const stackPattern: Pattern = {
       title: "Car Fleet",
       description: "Fleet Formation: Sort by position, count fleets with decreasing times",
       difficulty: "medium",
-      input: { target: 10, positions: [6, 2, 8, 1, 7, 4], speeds: [3, 2, 4, 3, 2, 1] },
+      input: { target: 10, positions: [6, 2, 8, 1, 7, 4], speeds: [3, 2, 4, 1, 2, 3] },
       output: 5,
       approach: "Process cars nearest the target first. A car that would arrive no later than the fleet ahead catches it; otherwise it starts a new fleet.",
       code: `function carFleet(target, positions, speeds) {

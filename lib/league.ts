@@ -52,7 +52,9 @@ export function ensureDailyWorkout(progress: DetectiveProgress, challenges: Case
 }
 
 export function leaguePoints(progress: DetectiveProgress) {
-  return Object.values(progress.results).reduce((total, result) => total + result.total, 0);
+  const theory = Object.values(progress.results).reduce((total, result) => total + result.total, 0);
+  const mastery = Object.values(progress.code).reduce((total, result) => total + (result.masteryBonus ?? 0), 0);
+  return theory + mastery;
 }
 
 export function getDivision(points: number): { current: Division; next?: Division; progress: number } {
@@ -65,8 +67,12 @@ export function getDivision(points: number): { current: Division; next?: Divisio
 
 export function getPatternBadges(progress: DetectiveProgress, challenges: Case[]) {
   return [...new Set(challenges.map((item) => item.patternId))].flatMap((patternId) => {
-    const results = challenges.filter((item) => item.patternId === patternId).map((item) => progress.results[item.id]).filter(Boolean);
-    const total = challenges.filter((item) => item.patternId === patternId).length;
+    const patternChallenges = challenges.filter((item) => item.patternId === patternId);
+    const results = patternChallenges
+      .filter((item) => progress.code[item.id]?.masteredAt)
+      .map((item) => progress.results[item.id])
+      .filter(Boolean);
+    const total = patternChallenges.length;
     if (results.length !== total) return [];
     const average = results.reduce((sum, result) => sum + result.total, 0) / results.length;
     return [{ patternId, elite: average >= 85, average: Math.round(average) }];

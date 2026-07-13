@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { CASE_STORAGE_KEY, LEGACY_CASE_STORAGE_KEY, newSession, readProgress, recordCaseResult, writeProgress } from "./case-storage";
+import { ARENA_STORAGE_KEY, LEGACY_CASE_STORAGE_KEY, newSession, readProgress, recordCaseResult, writeProgress } from "./case-storage";
 import { detectiveCases, getCaseExample, validateCaseCatalog } from "./cases";
 import { buildDailyWorkout, getDivision, localDateKey } from "./league";
 
@@ -65,30 +65,36 @@ describe("Detective Case progress", () => {
       },
     });
 
-    const twoSum = { ...newSession(), stage: "investigation" as const, checkpointIndex: 1 };
-    const palindrome = { ...newSession(), stage: "suspect" as const };
+    const twoSum = { ...newSession(), stage: "simulation" as const, checkpointIndex: 1 };
+    const palindrome = { ...newSession(), stage: "strategy" as const };
     writeProgress({
+      version: 2,
       sessions: { "two-sum": twoSum, "valid-palindrome": palindrome },
       results: {},
+      code: {},
       weakPatterns: [],
       trainingDays: [],
+      settings: { soundEnabled: false },
     });
 
     const restored = readProgress();
     expect(restored.sessions["two-sum"]).toEqual(twoSum);
     expect(restored.sessions["valid-palindrome"]).toEqual(palindrome);
-    expect(values.has(CASE_STORAGE_KEY)).toBe(true);
+    expect(values.has(ARENA_STORAGE_KEY)).toBe(true);
   });
 
   test("keeps a weak pattern until all completed cases in that pattern are strong", () => {
     const completedAt = new Date(0).toISOString();
     const progress = {
+      version: 2 as const,
       sessions: {},
       results: {
         "two-sum": { caseId: "two-sum", completedAt, recognition: 10, predictions: 20, debugging: 10, explanation: 10, clueCount: 2, total: 50 },
       },
       weakPatterns: ["hashing" as const],
       trainingDays: [],
+      code: {},
+      settings: { soundEnabled: false },
     };
 
     recordCaseResult(
@@ -108,16 +114,16 @@ describe("Detective Case progress", () => {
     expect(progress.weakPatterns).not.toContain("hashing");
   });
 
-  test("migrates legacy detective progress into league storage", () => {
+  test("migrates legacy detective progress into arena storage", () => {
     Object.defineProperty(globalThis, "window", { configurable: true, value: { localStorage: { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => values.set(key, value) } } });
     values.set(LEGACY_CASE_STORAGE_KEY, JSON.stringify({ sessions: {}, results: {}, weakPatterns: [] }));
     expect(readProgress().trainingDays).toEqual([]);
     writeProgress(readProgress());
-    expect(values.has(CASE_STORAGE_KEY)).toBe(true);
+    expect(values.has(ARENA_STORAGE_KEY)).toBe(true);
   });
 
   test("builds a stable, unique three-challenge daily workout", () => {
-    const progress = { sessions: {}, results: {}, weakPatterns: ["hashing" as const], trainingDays: [] };
+    const progress = { version: 2 as const, sessions: {}, results: {}, code: {}, weakPatterns: ["hashing" as const], trainingDays: [], settings: { soundEnabled: false } };
     const date = localDateKey(new Date("2026-07-13T12:00:00"));
     const first = buildDailyWorkout(progress, detectiveCases, date);
     expect(first.challengeIds).toHaveLength(3);

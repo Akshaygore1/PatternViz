@@ -811,12 +811,23 @@ export const slidingWindowPattern: Pattern = {
       approach: "A permutation must have the same character counts and length. Slide a fixed-size window across s2 and compare its counts with s1.",
       code: `function checkInclusion(s1, s2) {
   if (s1.length > s2.length) return false;
-  // ... map setup omitted for brevity ...
-  
-  for (let r = 0; r < s2.length; r++) {
-    // Add char at right
-    // If window > s1.length, remove char at left
-    // Check matches
+  const needed = new Map();
+  const window = new Map();
+  for (const char of s1) needed.set(char, (needed.get(char) || 0) + 1);
+
+  let left = 0;
+  for (let right = 0; right < s2.length; right++) {
+    const added = s2[right];
+    window.set(added, (window.get(added) || 0) + 1);
+    if (right - left + 1 > s1.length) {
+      const removed = s2[left++];
+      window.set(removed, window.get(removed) - 1);
+      if (window.get(removed) === 0) window.delete(removed);
+    }
+    if (right - left + 1 === s1.length &&
+        [...needed].every(([char, count]) => window.get(char) === count)) {
+      return true;
+    }
   }
   return false;
 }`,
@@ -831,18 +842,25 @@ export const slidingWindowPattern: Pattern = {
       output: "BANC",
       approach: "Expand until the window covers every required character, then shrink from the left while it remains valid to keep the smallest candidate.",
       code: `function minWindow(s, t) {
-  // Setup maps...
+  if (!t || t.length > s.length) return "";
+  const tMap = new Map();
+  const window = new Map();
+  for (const char of t) tMap.set(char, (tMap.get(char) || 0) + 1);
   let left = 0, minLen = Infinity, start = 0;
   let required = tMap.size, formed = 0;
 
   for (let right = 0; right < s.length; right++) {
-    // Add char... if matches count, formed++
+    const added = s[right];
+    window.set(added, (window.get(added) || 0) + 1);
+    if (tMap.has(added) && window.get(added) === tMap.get(added)) formed++;
     while (formed === required && left <= right) {
       if (right - left + 1 < minLen) {
         minLen = right - left + 1;
         start = left;
       }
-      // Remove char at left...
+      const removed = s[left];
+      window.set(removed, window.get(removed) - 1);
+      if (tMap.has(removed) && window.get(removed) < tMap.get(removed)) formed--;
       left++;
     }
   }

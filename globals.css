@@ -22,6 +22,12 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-signal-cyan: var(--signal-cyan);
+  --color-signal-green: var(--signal-green);
+  --color-signal-amber: var(--signal-amber);
+  --color-signal-red: var(--signal-red);
+  --color-code-surface: var(--code-surface);
+  --color-code-foreground: var(--code-foreground);
   --color-state-found: var(--state-found);
   --color-state-compare: var(--state-compare);
   --color-visualization: var(--visualization);
@@ -79,6 +85,13 @@
   --state-found: oklch(0.57 0.15 151);
   --state-compare: oklch(0.68 0.16 72);
   --visualization: oklch(0.95 0.025 255);
+  --signal-cyan: oklch(0.62 0.15 222);
+  --signal-green: oklch(0.59 0.15 151);
+  --signal-amber: oklch(0.68 0.16 72);
+  --signal-red: oklch(0.58 0.2 27);
+  --code-surface: oklch(0.18 0.025 266);
+  --code-gutter: oklch(0.155 0.025 266);
+  --code-foreground: oklch(0.93 0.015 255);
   --radius: 0.625rem;
   --sidebar: oklch(0.96 0.018 265);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -117,6 +130,13 @@
   --state-found: oklch(0.71 0.15 151);
   --state-compare: oklch(0.76 0.15 78);
   --visualization: oklch(0.13 0.04 266);
+  --signal-cyan: oklch(0.75 0.15 210);
+  --signal-green: oklch(0.72 0.16 151);
+  --signal-amber: oklch(0.78 0.15 78);
+  --signal-red: oklch(0.69 0.19 25);
+  --code-surface: oklch(0.115 0.025 266);
+  --code-gutter: oklch(0.09 0.02 266);
+  --code-foreground: oklch(0.94 0.015 255);
   --sidebar: oklch(0.17 0.035 268);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.705 0.213 47.604);
@@ -138,60 +158,99 @@
 }
 
 @layer components {
-  .league-shell { background-image: radial-gradient(circle at 80% 0%, color-mix(in oklch, var(--primary) 11%, transparent) 0, transparent 30rem); }
+  .arena-shell { background: var(--background); }
   .league-logo { @apply flex size-9 items-center justify-center bg-primary text-xs font-black tracking-tight text-primary-foreground; clip-path: polygon(15% 0, 100% 0, 100% 72%, 72% 100%, 0 100%, 0 15%); }
-  .league-hero { box-shadow: 0 9px 0 color-mix(in oklch, var(--primary) 13%, transparent); }
-  .league-rings { @apply pointer-events-none absolute -right-16 -top-24 size-64 rounded-full border border-primary/15; box-shadow: 0 0 0 2rem color-mix(in oklch, var(--primary) 4%, transparent), 0 0 0 5rem color-mix(in oklch, var(--primary) 3%, transparent); }
-  .league-cta { box-shadow: 4px 4px 0 color-mix(in oklch, var(--foreground) 28%, transparent); }
-  .league-cta:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 color-mix(in oklch, var(--foreground) 28%, transparent); }
+  .arena-online { @apply inline-flex items-center gap-2 text-muted-foreground; }
+  .arena-online i, .arena-status-dot { @apply size-2 rounded-full bg-signal-green; box-shadow: 0 0 0 3px color-mix(in oklch, var(--signal-green) 14%, transparent); }
+  .command-deck { @apply grid overflow-hidden border border-border bg-card lg:grid-cols-[minmax(0,1.55fr)_minmax(18rem,.75fr)]; box-shadow: 0 6px 0 color-mix(in oklch, var(--primary) 13%, transparent); }
+  .command-primary { @apply min-w-0 p-6 sm:p-9 lg:p-10; }
+  .command-telemetry { @apply border-t border-border bg-muted/35 p-6 lg:border-l lg:border-t-0 lg:p-7; }
+  .command-telemetry dt { @apply text-[11px] text-muted-foreground; }
+  .command-telemetry dd { @apply mt-1 font-mono text-lg font-bold; }
+  .arena-primary-action { box-shadow: 4px 4px 0 color-mix(in oklch, var(--foreground) 30%, transparent); }
+  .arena-primary-action:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 color-mix(in oklch, var(--foreground) 30%, transparent); }
   .division-crest { @apply flex size-12 items-center justify-center rounded-full border-4 border-background text-lg font-black text-white; background: var(--division); box-shadow: 0 0 0 1px color-mix(in oklch, var(--division) 70%, var(--foreground)); }
-  .daily-match { @apply border border-border bg-card p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/50; box-shadow: 0 3px 0 color-mix(in oklch, var(--primary) 9%, transparent); }
-  .daily-match-complete { @apply border-emerald-500/40; background: color-mix(in oklch, #22c55e 6%, var(--card)); }
-  .match-number { @apply text-[10px] font-bold uppercase tracking-[.14em] text-primary; }
-  .mastery-lane { @apply border border-border bg-card p-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-primary/40; }
-  .mastery-lane:hover { box-shadow: 0 5px 0 color-mix(in oklch, var(--primary) 14%, transparent); }
-  .mastery-mark { @apply flex size-9 items-center justify-center rounded-full bg-primary/10 text-base font-black text-primary; }
+  .arena-progress { @apply h-2 overflow-hidden rounded-full bg-muted; }
+  .arena-progress i { @apply block h-full rounded-full bg-primary transition-[width] duration-700; }
+  .arena-section { @apply mt-12 sm:mt-14; }
+  .arena-section-heading { @apply flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4; }
+  .arena-section-heading h2 { @apply text-xl font-bold tracking-tight sm:text-2xl; }
+  .arena-section-heading p { @apply mt-1 text-sm text-muted-foreground; }
+  .daily-ops-list { @apply divide-y divide-border; }
+  .daily-op { @apply grid grid-cols-[2rem_2.25rem_minmax(0,1fr)_auto] items-center gap-3 px-2 py-4 transition-colors duration-200 hover:bg-primary/5 sm:grid-cols-[2.5rem_2.5rem_minmax(0,1fr)_auto_1.5rem] sm:px-3; }
+  .daily-op-index { @apply font-mono text-xs text-muted-foreground; }
+  .daily-op small, .sector-label small { @apply mt-0.5 block text-xs text-muted-foreground; }
+  .daily-op-arrow { @apply hidden font-bold text-primary transition-transform duration-200 group-hover:translate-x-1 sm:block; }
+  .sector-signal { @apply flex size-8 shrink-0 items-center justify-center rounded-md font-mono text-xs font-black text-white; }
+  .signal-violet { background: var(--primary); }
+  .signal-cyan { background: var(--signal-cyan); color: oklch(0.14 0.03 230); }
+  .signal-green { background: var(--signal-green); color: oklch(0.14 0.03 151); }
+  .signal-amber { background: var(--signal-amber); color: oklch(0.18 0.03 72); }
+  .signal-red { background: var(--signal-red); }
+  .sector-map { @apply divide-y divide-border; }
+  .sector-lane { @apply grid gap-5 py-5 md:grid-cols-[12rem_minmax(0,1fr)] md:items-center; }
+  .sector-label { @apply flex items-center gap-3; }
+  .sector-label b { @apply block text-sm; }
+  .sector-track { @apply relative flex flex-wrap items-center gap-3 py-2; }
+  .sector-track::before { content: ""; @apply absolute left-0 right-0 top-1/2 border-t border-border; }
+  .sector-node { @apply relative z-10 flex size-10 items-center justify-center rounded-full border border-border bg-background font-mono text-[10px] font-bold text-muted-foreground transition-[transform,border-color,color,background-color] duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
+  .sector-node-theory-in-progress, .sector-node-coding-in-progress { @apply border-primary bg-primary/10 text-primary; }
+  .sector-node-theory-cleared { @apply border-signal-cyan bg-signal-cyan/10 text-signal-cyan; }
+  .sector-node-mastered { @apply border-signal-green bg-signal-green text-white; }
+  .sector-node-boss { @apply size-12 rounded-md border-2; }
+  .sector-node em { @apply absolute -bottom-4 font-mono text-[8px] not-italic text-muted-foreground; }
   .mission-row { @apply grid grid-cols-[2.5rem_2rem_minmax(0,1fr)_auto] items-center gap-3 px-1 py-4 transition-colors hover:bg-primary/5 sm:grid-cols-[3rem_2.5rem_minmax(0,1fr)_auto_1.5rem] sm:px-3; }
   .mission-number { @apply font-mono text-xs font-bold text-muted-foreground; }
-  .mission-pattern { @apply flex size-8 items-center justify-center rounded-full bg-muted text-xs font-black text-foreground; }
   .mission-state { @apply rounded-full bg-muted px-2.5 py-1 text-[11px] font-bold text-muted-foreground; }
-  .mission-state-cleared { @apply bg-emerald-500/12 text-emerald-700 dark:text-emerald-400; }
-  .mission-state-active { @apply bg-primary/12 text-primary; }
+  .mission-state-theory-in-progress, .mission-state-coding-in-progress { @apply bg-primary/12 text-primary; }
+  .mission-state-theory-cleared { @apply bg-signal-cyan/12 text-signal-cyan; }
+  .mission-state-mastered { @apply bg-signal-green/12 text-signal-green; }
   .case-stamp { @apply flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-[10px] font-bold text-primary-foreground; }
-  .case-kicker { @apply text-xs font-medium tracking-wide text-muted-foreground; }
+  .case-kicker, .arena-kicker { @apply font-mono text-xs font-semibold text-primary; }
   .case-status { @apply inline-flex rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground; }
-  .case-status-closed { @apply bg-emerald-500/10 text-emerald-700 dark:text-emerald-400; }
   .case-sheet { @apply mx-auto max-w-5xl border bg-card p-5 sm:p-8 lg:p-10; }
   .case-sheet-heading { @apply border-b pb-7; }
-  .case-open-stamp { @apply hidden; }
-  .case-section-title { @apply text-xs font-semibold uppercase tracking-wide text-primary; }
+  .case-section-title { @apply text-xs font-semibold text-primary; }
   .case-stage { @apply flex items-center gap-2 px-3 py-2 text-xs font-medium text-muted-foreground; }
   .case-stage > span { @apply flex size-5 items-center justify-center rounded-full bg-muted text-[10px]; }
   .case-stage-active { @apply text-foreground; }
   .case-stage-active > span { @apply bg-primary text-primary-foreground; }
-  .case-stage-done > span { @apply bg-emerald-600 text-white; }
+  .case-stage-done > span { @apply bg-signal-green text-white; }
   .case-option { @apply flex w-full items-start gap-3 rounded-lg border bg-background px-4 py-3.5 text-sm leading-6 transition-colors hover:border-primary/50 hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-default; }
   .case-option-selected { @apply border-primary bg-primary/5; }
-  .case-option-correct { @apply border-emerald-600 bg-emerald-500/8; }
-  .case-option-wrong { @apply border-primary bg-primary/8; }
+  .case-option-correct { @apply border-signal-green bg-signal-green/8; }
+  .case-option-wrong { @apply border-signal-red bg-signal-red/8; }
   .case-radio { @apply text-xs text-primary; }
   .case-suspect { @apply w-full rounded-lg border bg-card p-5 text-left transition-colors hover:border-primary/50 hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
   .case-suspect-selected { @apply border-primary bg-primary/5; }
-  .case-suspect-correct { @apply border-emerald-600 bg-emerald-500/8; }
+  .case-suspect-correct { @apply border-signal-green bg-signal-green/8; }
   .case-pin { @apply rounded-md border bg-background px-3 py-2 text-xs font-medium transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-default; }
   .case-pin-selected { @apply border-primary bg-primary text-primary-foreground; }
-  .case-pin-correct { @apply border-emerald-600 bg-emerald-600 text-white; }
+  .case-pin-correct { @apply border-signal-green bg-signal-green text-white; }
   .case-score { @apply flex items-baseline gap-1 rounded-lg bg-muted px-5 py-4; }
   .case-score strong { @apply text-4xl font-semibold; }
   .case-score span { @apply text-sm text-muted-foreground; }
-  .case-progress-summary { @apply border-l-2 border-primary pl-4; }
-  .case-progress-summary strong { @apply text-3xl font-semibold tracking-tight; }
-  .case-progress-summary strong span { @apply text-lg text-muted-foreground; }
-  .case-progress-summary p { @apply mt-1 text-sm text-muted-foreground; }
-  .case-row { @apply grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 px-1 py-5 transition-colors hover:bg-muted/40 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto_auto] sm:px-3; }
-  .case-row-number { @apply text-sm font-semibold text-muted-foreground; }
-  .case-state { @apply rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground; }
-  .case-state-complete { @apply bg-emerald-500/10 text-emerald-700 dark:text-emerald-400; }
+  .case-score-mastered { @apply bg-signal-green/12 text-signal-green; }
+  .mastery-unlock { animation: mastery-in 240ms cubic-bezier(.22,1,.36,1) both; }
+  .arena-code-shell { @apply overflow-hidden border border-border bg-card; }
+  .arena-code-toolbar { @apply flex flex-col gap-5 border-b border-border p-5 sm:p-6 lg:flex-row lg:items-end lg:justify-between; }
+  .arena-code-grid { @apply grid lg:grid-cols-[minmax(0,1.5fr)_minmax(18rem,.65fr)]; }
+  .arena-test-panel { @apply min-h-[20rem] bg-muted/25; }
+  .test-state { @apply rounded-full px-2 py-1 font-mono text-[10px] font-bold; }
+  .test-state-passed { @apply bg-signal-green/15 text-signal-green; }
+  .test-state-failed, .test-state-error { @apply bg-signal-red/12 text-signal-red; }
+  .test-result { animation: test-in 180ms cubic-bezier(.22,1,.36,1) both; }
+  .arena-loading { @apply flex min-h-[30rem] items-center justify-center border bg-card font-mono text-sm text-muted-foreground; }
+}
+
+@keyframes test-in {
+  from { opacity: .35; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mastery-in {
+  from { opacity: .4; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

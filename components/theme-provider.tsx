@@ -11,11 +11,18 @@ const ThemeContext = createContext<{
 
 function subscribe(callback: () => void) {
   window.addEventListener("patternviz-theme-change", callback);
-  return () => window.removeEventListener("patternviz-theme-change", callback);
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", callback);
+  return () => {
+    window.removeEventListener("patternviz-theme-change", callback);
+    media.removeEventListener("change", callback);
+  };
 }
 
 function getThemeSnapshot(): Theme {
-  return window.localStorage.getItem("patternviz-theme") === "dark" ? "dark" : "light";
+  const saved = window.localStorage.getItem("patternviz-theme");
+  if (saved === "dark" || saved === "light") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

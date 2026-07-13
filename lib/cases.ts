@@ -1,5 +1,6 @@
 import type { Pattern } from "./patterns";
-import type { Case } from "./case-types";
+import type { ArenaCase, Case } from "./case-types";
+import { codingChallenges } from "./coding-challenges";
 import { hashingPattern } from "./patterns/hashing";
 import { twoPointersPattern } from "./patterns/twoPointers";
 import { slidingWindowPattern } from "./patterns/slidingWindow";
@@ -19,7 +20,13 @@ const patternCaseCatalogs: Case[] = [
   ...binarySearchCases,
 ];
 
-export const detectiveCases = patternCaseCatalogs.sort((left, right) => left.caseNumber.localeCompare(right.caseNumber));
+export const detectiveCases: ArenaCase[] = patternCaseCatalogs
+  .sort((left, right) => left.caseNumber.localeCompare(right.caseNumber))
+  .map((item) => {
+    const codingChallenge = codingChallenges[item.id];
+    if (!codingChallenge) throw new Error(`Case ${item.id} does not have a coding challenge`);
+    return { ...item, codingChallenge };
+  });
 export const challenges = detectiveCases;
 
 export const casePatterns: Pattern[] = [hashingPattern, twoPointersPattern, slidingWindowPattern, stackPattern, binarySearchPattern];
@@ -61,6 +68,13 @@ export function validateCaseCatalog(items: Case[]) {
       continue;
     }
     if (!example.code) errors.push(`Case ${item.id} does not have a verified solution`);
+    if (!item.codingChallenge) errors.push(`Case ${item.id} does not have a coding challenge`);
+    if (item.codingChallenge) {
+      const sampleCount = item.codingChallenge.tests.filter((test) => test.visibility === "sample").length;
+      const lockedCount = item.codingChallenge.tests.filter((test) => test.visibility === "locked").length;
+      if (sampleCount < 2) errors.push(`Case ${item.id} needs at least two sample coding tests`);
+      if (lockedCount < 3) errors.push(`Case ${item.id} needs at least three locked coding tests`);
+    }
     const finalResult = example.steps.at(-1)?.state.result;
     if (finalResult !== undefined && JSON.stringify(finalResult) !== JSON.stringify(example.output)) errors.push(`Case ${item.id} has inconsistent example output and final visualization result`);
     if (!item.suspects.some((option) => option.id === item.correctSuspectId)) errors.push(`Case ${item.id} has an invalid correct suspect`);
